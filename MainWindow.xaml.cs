@@ -17,6 +17,7 @@ namespace StudentManagementSystem
     {
 
         #region varialble
+        private const string ConnectionStringName = "StudentManagementSystem.Properties.Settings.StudentManagementConnectionString";
         private static readonly string PlaceholderText = "MM/DD/YYYY";
         SqlConnection con = new SqlConnection();
         SqlConnection connection = new SqlConnection();
@@ -27,17 +28,36 @@ namespace StudentManagementSystem
         public MainWindow()
         {
             InitializeComponent();
+            if (string.IsNullOrWhiteSpace(GetConnectionString()))
+            {
+                MessageBox.Show(
+                    "Database connection string is missing. Copy App.config.example to App.config and configure your connection string.",
+                    "Configuration Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                Dispatcher.BeginInvoke(new Action(() => Application.Current?.Shutdown()));
+                return;
+            }
             mycon();
             GetStudentData();
             DOB_TextBox.Text = PlaceholderText;
             GetCourseData();
         }
         #region Connection to databaase
+        private static string GetConnectionString()
+        {
+            return ConfigurationManager.ConnectionStrings[ConnectionStringName]?.ConnectionString;
+        }
+
         public void mycon()
         {
             try
             {
-                string connectionString = ConfigurationManager.ConnectionStrings["StudentManagementSystem.Properties.Settings.StudentManagementConnectionString"].ConnectionString;
+                string connectionString = GetConnectionString();
+                if (string.IsNullOrWhiteSpace(connectionString))
+                {
+                    return;
+                }
                 connection = new SqlConnection(connectionString);
                 connection.Open();
             }
