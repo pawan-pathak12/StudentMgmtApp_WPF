@@ -129,6 +129,12 @@ Update connection string in App.config
 
 Build & Run (F5)
 
+## Setup
+
+1. Copy `App.config.example` to `App.config` in the project root (`App.config` is git-ignored so local configuration is never committed).
+2. Update the `StudentManagementSystem.Properties.Settings.StudentManagementConnectionString` value in `App.config` with your local SQL Server connection string.
+3. Build and run the application (`dotnet build` / `dotnet run` or F5 in Visual Studio).
+
 🔍 Code Highlights
 Database Connection
 private void mycon()
