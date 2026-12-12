@@ -12,7 +12,7 @@ namespace StudentManagementSystem.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.14.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.12.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -26,9 +26,8 @@ namespace StudentManagementSystem.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=PAWAN\\PAWANSQLSERVER;Initial Catalog=StudentManagement;Persist Securi" +
-            "ty Info=True;User ID=sa;Password=12345;Pooling=False;Encrypt=True;TrustServerCer" +
-            "tificate=True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=YOUR_SERVER;Initial Catalog=StudentManagement;Integrated Security=Tru" +
+            "e;Encrypt=True;TrustServerCertificate=True")]
         public string StudentManagementConnectionString {
             get {
                 return ((string)(this["StudentManagementConnectionString"]));
