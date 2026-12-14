@@ -125,7 +125,6 @@ namespace StudentManagementSystem
             }
             catch (Exception ex)
             {
-                // MessageBox.Show(ex.ToString());
             }
         }
 
