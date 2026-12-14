@@ -19,10 +19,8 @@ namespace StudentManagementSystem
         #region varialble
         private const string ConnectionStringName = "StudentManagementSystem.Properties.Settings.StudentManagementConnectionString";
         private static readonly string PlaceholderText = "MM/DD/YYYY";
-        SqlConnection con = new SqlConnection();
         SqlConnection connection = new SqlConnection();
         SqlCommand cmd = new SqlCommand();
-        SqlDataAdapter adapter = new SqlDataAdapter();
         int selectedStudentId;
         #endregion
         public MainWindow()
