@@ -36,7 +36,6 @@ namespace StudentManagementSystem
                 Dispatcher.BeginInvoke(new Action(() => Application.Current?.Shutdown()));
                 return;
             }
-            mycon();
             GetStudentData();
             DOB_TextBox.Text = PlaceholderText;
             GetCourseData();
@@ -117,14 +116,18 @@ namespace StudentManagementSystem
         {
             try
             {
-                if (DataViewerList.SelectedItems != null)
+                if (DataViewerList.SelectedItem is DataRowView row && row["Id"] != DBNull.Value)
                 {
-                    DataRowView row = (DataRowView)DataViewerList.SelectedItem;
                     selectedStudentId = Convert.ToInt32(row["Id"]);
+                }
+                else
+                {
+                    selectedStudentId = 0;
                 }
             }
             catch (Exception ex)
             {
+                MessageBox.Show(ex.ToString());
             }
         }
 
@@ -140,6 +143,7 @@ namespace StudentManagementSystem
                     cmd = new SqlCommand(query, connection);
                     cmd.Parameters.AddWithValue("@Id", selectedId);
                     cmd.ExecuteNonQuery();
+                    MessageBox.Show("Student Record Deleted Successfully");
                 }
                 catch (Exception ex)
                 {
@@ -148,7 +152,6 @@ namespace StudentManagementSystem
                 finally
                 {
                     connection.Close();
-                    MessageBox.Show("Student Record Deleted Successfully");
                     GetStudentData();
                 }
             }
@@ -225,6 +228,7 @@ namespace StudentManagementSystem
         private void Cancel_Button(object sender, RoutedEventArgs e)
         {
             ClearData();
+            DOB_TextBox.Text = PlaceholderText;
             if (AddButton.Content.ToString() == "Update")
             {
                 MainTabControl.SelectedIndex = 0;
@@ -360,32 +364,37 @@ namespace StudentManagementSystem
         }
         #endregion
         #region Student Adder tap Validation
-        private void Name_Validation(object sender, TextCompositionEventArgs e)
+        private static void AllowMatchingText(TextCompositionEventArgs e, string pattern)
         {
-            try
-            {
-                string pattern = @"^[a-zA-Z]$";
-                if (!Regex.IsMatch(e.Text, pattern))
-                {
-                    e.Handled = true;
-                }
-            }
-            catch (Exception ex)
-            {
-
-                MessageBox.Show(ex.ToString());
-            }
-
-
-        }
-
-        private void Address_Validation(object sender, TextCompositionEventArgs e)
-        {
-            string pattern = @"^[a-zA-Z0-9\s,.-]+$";
             if (!Regex.IsMatch(e.Text, pattern))
             {
                 e.Handled = true;
             }
+        }
+
+        private void Name_Validation(object sender, TextCompositionEventArgs e)
+        {
+            AllowMatchingText(e, @"^[a-zA-Z ]+$");
+        }
+
+        private void Address_Validation(object sender, TextCompositionEventArgs e)
+        {
+            AllowMatchingText(e, @"^[a-zA-Z0-9\s,.-]+$");
+        }
+
+        private void CourseId_Validation(object sender, TextCompositionEventArgs e)
+        {
+            AllowMatchingText(e, @"^[a-zA-Z0-9_-]+$");
+        }
+
+        private void CourseName_Validation(object sender, TextCompositionEventArgs e)
+        {
+            AllowMatchingText(e, @"^[a-zA-Z0-9 .-]+$");
+        }
+
+        private void Credits_Validation(object sender, TextCompositionEventArgs e)
+        {
+            AllowMatchingText(e, @"^[0-9]+$");
         }
 
         private void ValidateEmail()
@@ -432,15 +441,12 @@ namespace StudentManagementSystem
         }
         private void DOBTextBox_Lostfocus(object sender, RoutedEventArgs e)  //completed
         {
-            if (DOB_TextBox.Text != null || DOB_TextBox.Text == "")
-            {
-                ValidDOB();
-            }
+            ValidDOB();
         }
 
         private void EmailTextBox_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (Email_TextBox.Text != null || Email_TextBox.Text == "")
+            if (!string.IsNullOrWhiteSpace(Email_TextBox.Text))
             {
                 ValidateEmail();
             }
@@ -464,25 +470,6 @@ namespace StudentManagementSystem
                 e.Handled = true;
             }
         }
-
-        private void Course_Validation(object sender, TextCompositionEventArgs e)
-        {
-            try
-            {
-                mycon();
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
-            finally
-            {
-                connection.Close();
-            }
-        }
-
-
 
         #endregion
         #endregion
@@ -520,6 +507,10 @@ namespace StudentManagementSystem
             {
 
                 MessageBox.Show(ex.ToString());
+            }
+            finally
+            {
+                connection?.Close();
             }
         }
         private void CancelCourse_Button(object sender, RoutedEventArgs e)
@@ -560,7 +551,9 @@ namespace StudentManagementSystem
                         cmd.Parameters.AddWithValue("@Duration", Duration_TextBox.Text);
                         cmd.Parameters.AddWithValue("@CourseId", CourseId_Textbox.Text);
                         cmd.ExecuteNonQuery();
+                        connection.Close();
                         MessageBox.Show("Course Added Successfully");
+                        GetCourseData();
                     }
                 }
             }
