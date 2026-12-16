@@ -119,7 +119,7 @@
                     <TextBox x:Name="MotherName_Textbox"  Width="142" Height="30" Margin="30 0 0 0"  PreviewTextInput="Name_Validation" FontSize="18" KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
                     <TextBox x:Name="Occupation_Textbox"  Width="142" Height="30" Margin="30 0 0 0"  PreviewTextInput="Name_Validation" FontSize="18" KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
                     <TextBox x:Name="PhoneNumber_TextBox" Width="142" Height="30" Margin="30 0 0 0" PreviewTextInput="PhoneNumber_Validation" KeyDown="TextBox_KeyDown" FontSize="18" VerticalContentAlignment="Center"/>
-                    <TextBox x:Name="Courses_TextBox" Width="135" Height="30" Margin="25  0 0 0"  LostFocus="Course_LostFocus" PreviewTextInput="Course_Validation" KeyDown="TextBox_KeyDown" FontSize="18" VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="Courses_TextBox" Width="135" Height="30" Margin="25  0 0 0"  LostFocus="Course_LostFocus" KeyDown="TextBox_KeyDown" FontSize="18" VerticalContentAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0">
                     <Button x:Name="AddButton" Content="Add" Width="70" Height="40" FontSize=" 20" Margin="0,0,10,0" Click="AddOrUpdate_Button" Foreground="White">
@@ -181,10 +181,10 @@
                     <Label Height="40" Width="101" HorizontalContentAlignment="Center"  Foreground="White"  Margin="45 0 0 0" Content="Duration:" FontSize="20" />
                 </StackPanel>
                 <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Width="780" Margin="0,36,0,65" >
-                    <TextBox x:Name="CourseId_Textbox"  Width="130"  Height="30" Margin="4 0 0 0" PreviewTextInput="PhoneNumber_Validation" FontSize="18 " KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
-                    <TextBox x:Name="CourseName_Textbox" Width="130" Height="30" Margin="30 0 0 0" PreviewTextInput="Name_Validation" FontSize="18" KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
-                    <TextBox x:Name="Credits_Textbox"  Width="130" Height="30" Margin="30 0 0 0"  PreviewTextInput="Address_Validation" FontSize="18" KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
-                    <TextBox x:Name="Instructors_TextBox" Width="130" Height="30" Margin="30 0 0 0" PreviewTextInput="EmailTextBox_Validation" KeyDown="TextBox_KeyDown" LostFocus="EmailTextBox_LostFocus" FontSize="18" VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="CourseId_Textbox"  Width="130"  Height="30" Margin="4 0 0 0" PreviewTextInput="CourseId_Validation" FontSize="18 " KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="CourseName_Textbox" Width="130" Height="30" Margin="30 0 0 0" PreviewTextInput="CourseName_Validation" FontSize="18" KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="Credits_Textbox"  Width="130" Height="30" Margin="30 0 0 0"  PreviewTextInput="Credits_Validation" FontSize="18" KeyDown="TextBox_KeyDown" VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="Instructors_TextBox" Width="130" Height="30" Margin="30 0 0 0" PreviewTextInput="Name_Validation" KeyDown="TextBox_KeyDown" FontSize="18" VerticalContentAlignment="Center"/>
                     <TextBox x:Name="Duration_TextBox" Width="130" Height="30" Margin="30 0 0 0" KeyDown="TextBox_KeyDown" FontSize="18" VerticalContentAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,103,0,6">

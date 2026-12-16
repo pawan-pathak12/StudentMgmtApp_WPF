@@ -129,6 +129,28 @@ Update connection string in App.config
 
 Build & Run (F5)
 
+## Setup
+
+1. Copy `App.config.example` to `App.config` in the project root (`App.config` is git-ignored so local configuration is never committed).
+2. Update the `StudentManagementSystem.Properties.Settings.StudentManagementConnectionString` value in `App.config` with your local SQL Server connection string.
+3. Build and run the application (`dotnet build` / `dotnet run` or F5 in Visual Studio).
+
+## Local database
+
+`Database/dev-setup.sql` is for **local development only** and inserts **fake sample data** into a local `StudentManagement` database (plus a temporary `dbo.Student` synonym for `dbo.Students` until table names are unified in Phase 4).
+
+1. **Create and seed the local database** using either:
+   - **SSMS:** Connect to `<your-server-instance>`, open `Database\dev-setup.sql`, and click **Execute**.
+   - **Command line (`sqlcmd`):**
+     ```powershell
+     sqlcmd -S <your-server-instance> -E -i Database\dev-setup.sql
+     ```
+     *(Replace `<your-server-instance>` with your local instance such as `.\SQLEXPRESS` or `(localdb)\MSSQLLocalDB`.)*
+2. **Create your local `App.config` from `App.config.example`:**
+   - Copy `App.config.example` to `App.config` in the project root (`App.config` is git-ignored and must stay untracked).
+   - Update `Data Source` in `App.config` to match `<your-server-instance>` (Windows authentication is enabled by default; LocalDB and SQL-auth examples are commented inside `App.config.example`).
+3. **Run the app:** `dotnet build` / `dotnet run` (or press `F5` in Visual Studio).
+
 🔍 Code Highlights
 Database Connection
 private void mycon()
